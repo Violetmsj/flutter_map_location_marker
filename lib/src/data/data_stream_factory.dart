@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter_rotation_sensor/flutter_rotation_sensor.dart';
+// import 'package:flutter_rotation_sensor/flutter_rotation_sensor.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -136,23 +136,17 @@ class LocationMarkerDataStreamFactory {
 
   /// Cast to a heading stream from
   /// [flutter_rotation_sensor](https://pub.dev/packages/flutter_rotation_sensor) stream.
+  /// Cast to a heading stream - replacement for flutter_rotation_sensor dependency.
+  /// Returns a stream that emits null, indicating no heading data is available.
   Stream<LocationMarkerHeading?> fromRotationSensorHeadingStream({
-    Stream<OrientationEvent>? stream,
+    Stream<dynamic>? stream,
     double minAccuracy = pi * 0.1,
     double defAccuracy = pi * 0.3,
     double maxAccuracy = pi * 0.4,
-  }) =>
-      (stream ?? defaultHeadingStreamSource()).map(
-        (e) => LocationMarkerHeading(
-          heading: e.eulerAngles.azimuth,
-          accuracy: e.accuracy >= 0
-              ? degToRadian(e.accuracy).clamp(minAccuracy, maxAccuracy)
-              : defAccuracy,
-        ),
-      );
-
-  /// Create a heading stream which is used as default value of
-  /// [CurrentLocationLayer.headingStream].
-  Stream<OrientationEvent> defaultHeadingStreamSource() =>
-      RotationSensor.orientationStream;
+  }) {
+    // Return a stream that emits null, indicating no heading data
+    return Stream.value(null);
+  }
+  // Stream<OrientationEvent> defaultHeadingStreamSource() =>
+  //     RotationSensor.orientationStream;
 }
